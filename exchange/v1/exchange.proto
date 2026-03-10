@@ -8,18 +8,24 @@ service ExchangeService {
     rpc GetAccount (GetAccountRequest) returns (GetAccountResponse);
 }
 
+// ─── Common ───────────────────────────────────────────────
+message Response {
+    bool status = 1;
+    string message = 2;
+}
+
+// ─── Account ──────────────────────────────────────────────
 message GetAccountRequest {
-    repeated string exchanges = 1;
+    string exchange = 1;
     string pair = 2;
 }
 
 message AccountData {
-    bool status = 1;
-    string message = 2;
-    double stable_coin = 3;
-    double cryptocurrency = 4;
+    double stable_coin = 1;
+    double cryptocurrency = 2;
 }
 
 message GetAccountResponse {
-    map<string, AccountData> accounts = 1;
+    Response response = 1;
+    AccountData payload = 2;
 }
