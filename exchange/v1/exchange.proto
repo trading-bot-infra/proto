@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package exchange.v1;
 
-option go_package = "strategy-service/internal/pb";
+option go_package = "pb";
 
 service ExchangeService {
     rpc GetAccount (GetAccountRequest) returns (GetAccountResponse);
