@@ -3,10 +3,10 @@ syntax = "proto3";
 package exchange.v1;
 
 service ExchangeService {
-    rpc GetAccount (AccountRequest) returns (AccountResponse);
+    rpc GetAccount (GetAccountRequest) returns (GetAccountResponse);
 }
 
-message AccountRequest {
+message GetAccountRequest {
     repeated string exchanges = 1;
     string pair = 2;
 }
@@ -18,6 +18,6 @@ message AccountData {
     double cryptocurrency = 4;
 }
 
-message AccountResponse {
+message GetAccountResponse {
     map<string, AccountData> accounts = 1;
 }
