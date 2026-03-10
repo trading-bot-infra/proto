@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package exchange;
+
+option go_package = "strategy-service/internal/pb";
+
+service ExchangeService {
+    rpc GetAccount (AccountRequest) returns (AccountResponse);
+}
+
+message AccountRequest {
+    repeated string exchanges = 1;
+    string pair = 2;
+}
+
+message AccountData {
+    bool status = 1;
+    string message = 2;
+    double stable_coin = 3;
+    double cryptocurrency = 4;
+}
+
+message AccountResponse {
+    map<string, AccountData> accounts = 1;
+}
