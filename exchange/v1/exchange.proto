@@ -1,8 +1,6 @@
 syntax = "proto3";
 
-package exchange;
-
-option go_package = "strategy-service/internal/pb";
+package exchange.v1;
 
 service ExchangeService {
     rpc GetAccount (AccountRequest) returns (AccountResponse);
