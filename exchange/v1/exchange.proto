@@ -43,7 +43,7 @@ message GetPlaceOrderRequest {
 }
 
 message PlaceOrderData {
-    string orderId = 1;
+    string order_id = 1;
 }
 
 message GetPlaceOrderResponse {
@@ -54,7 +54,7 @@ message GetPlaceOrderResponse {
 // ─── QueryOrder ──────────────────────────────────────────────
 message GetQueryOrderRequest {
     string exchange = 1;
-    string orderId = 2;
+    string order_id = 2;
     string pair = 3;
 }
 
@@ -73,7 +73,7 @@ message GetQueryOrderResponse {
 // ─── CancelOrder ──────────────────────────────────────────────
 message GetCancelOrderRequest {
     string exchange = 1;
-    string orderId = 2;
+    string order_id = 2;
     string pair = 3;
 }
 
