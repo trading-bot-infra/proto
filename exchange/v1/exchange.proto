@@ -6,6 +6,9 @@ option go_package = "pb";
 
 service ExchangeService {
     rpc GetAccount (GetAccountRequest) returns (GetAccountResponse);
+    rpc PlaceOrder (GetPlaceOrderRequest) returns (GetPlaceOrderResponse);
+    rpc QueryOrder (GetQueryOrderRequest) returns (GetQueryOrderResponse);
+    rpc CancelOrder (GetCancelOrderRequest) returns (GetCancelOrderResponse);
 }
 
 // ─── Common ───────────────────────────────────────────────
@@ -28,4 +31,57 @@ message AccountData {
 message GetAccountResponse {
     Response response = 1;
     AccountData payload = 2;
+}
+
+// ─── PlaceOrder ──────────────────────────────────────────────
+message GetPlaceOrderRequest {
+    string exchange = 1;
+    string action = 2;
+    double amount = 3;
+    double price = 4;
+    string pair = 5;
+}
+
+message PlaceOrderData {
+    string orderId = 1;
+}
+
+message GetPlaceOrderResponse {
+    Response response = 1;
+    PlaceOrderData payload = 2;
+}
+
+// ─── QueryOrder ──────────────────────────────────────────────
+message GetQueryOrderRequest {
+    string exchange = 1;
+    string orderId = 2;
+    string pair = 3;
+}
+
+message QueryOrderData {
+    double price = 1;
+    int32 status = 2; // 1: filled, 2: partial
+    string side = 3;
+    double amount = 4;
+}
+
+message GetQueryOrderResponse {
+    Response response = 1;
+    QueryOrderData payload = 2;
+}
+
+// ─── CancelOrder ──────────────────────────────────────────────
+message GetCancelOrderRequest {
+    string exchange = 1;
+    string orderId = 2;
+    string pair = 3;
+}
+
+message CancelOrderData {
+    bool isSuccess = 1;
+}
+
+message GetCancelOrderResponse {
+    Response response = 1;
+    CancelOrderData payload = 2;
 }
