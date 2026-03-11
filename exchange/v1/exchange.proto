@@ -34,7 +34,7 @@ message GetAccountResponse {
 }
 
 // ─── PlaceOrder ──────────────────────────────────────────────
-message GetPlaceOrderRequest {
+message PlaceOrderRequest {
     string exchange = 1;
     string action = 2;
     double amount = 3;
@@ -46,13 +46,13 @@ message PlaceOrderData {
     string order_id = 1;
 }
 
-message GetPlaceOrderResponse {
+message PlaceOrderResponse {
     Response response = 1;
     PlaceOrderData payload = 2;
 }
 
 // ─── QueryOrder ──────────────────────────────────────────────
-message GetQueryOrderRequest {
+message QueryOrderRequest {
     string exchange = 1;
     string order_id = 2;
     string pair = 3;
@@ -65,23 +65,23 @@ message QueryOrderData {
     double amount = 4;
 }
 
-message GetQueryOrderResponse {
+message QueryOrderResponse {
     Response response = 1;
     QueryOrderData payload = 2;
 }
 
 // ─── CancelOrder ──────────────────────────────────────────────
-message GetCancelOrderRequest {
+message CancelOrderRequest {
     string exchange = 1;
     string order_id = 2;
     string pair = 3;
 }
 
 message CancelOrderData {
-    bool isSuccess = 1;
+    bool issuccess = 1;
 }
 
-message GetCancelOrderResponse {
+message CancelOrderResponse {
     Response response = 1;
     CancelOrderData payload = 2;
 }
