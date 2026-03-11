@@ -6,9 +6,9 @@ option go_package = "pb";
 
 service ExchangeService {
     rpc GetAccount (GetAccountRequest) returns (GetAccountResponse);
-    rpc PlaceOrder (GetPlaceOrderRequest) returns (GetPlaceOrderResponse);
-    rpc QueryOrder (GetQueryOrderRequest) returns (GetQueryOrderResponse);
-    rpc CancelOrder (GetCancelOrderRequest) returns (GetCancelOrderResponse);
+    rpc PlaceOrder (PlaceOrderRequest) returns (PlaceOrderResponse);
+    rpc QueryOrder (QueryOrderRequest) returns (QueryOrderResponse);
+    rpc CancelOrder (CancelOrderRequest) returns (CancelOrderResponse);
 }
 
 // ─── Common ───────────────────────────────────────────────
