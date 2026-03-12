@@ -9,6 +9,7 @@ service ExchangeService {
     rpc PlaceOrder (PlaceOrderRequest) returns (PlaceOrderResponse);
     rpc QueryOrder (QueryOrderRequest) returns (QueryOrderResponse);
     rpc CancelOrder (CancelOrderRequest) returns (CancelOrderResponse);
+    rpc GetMarket (GetMarketRequest) returns (GetMarketResponse);
 }
 
 // ─── Common ───────────────────────────────────────────────
@@ -58,11 +59,17 @@ message QueryOrderRequest {
     string pair = 3;
 }
 
+enum OrderStatus {
+    ORDER_STATUS_UNSPECIFIED = 0;
+    ORDER_STATUS_FILLED = 1;
+    ORDER_STATUS_PARTIAL = 2;
+}
+
 message QueryOrderData {
-    double price = 1;
-    int32 status = 2; // 1: filled, 2: partial
-    string side = 3;
-    double amount = 4;
+    double price = 1; // filled average price
+    OrderStatus order_status = 2; // 1: filled, 2: partial
+    string side = 3; // buy, sell
+    double amount = 4; // filled amount
 }
 
 message QueryOrderResponse {
@@ -77,11 +84,23 @@ message CancelOrderRequest {
     string pair = 3;
 }
 
-message CancelOrderData {
-    bool issuccess = 1;
-}
-
 message CancelOrderResponse {
     Response response = 1;
-    CancelOrderData payload = 2;
+}
+
+// ─── Market ──────────────────────────────────────────────
+message GetMarketRequest {
+    string exchange = 1;
+    string pair = 2;
+}
+
+message MarketData {
+    double min_amount = 1;
+    double maker_fee = 2;
+    double taker_fee = 3;
+}
+
+message GetMarketResponse {
+    Response response = 1;
+    MarketData payload = 2;
 }
