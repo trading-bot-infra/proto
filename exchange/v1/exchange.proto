@@ -70,6 +70,7 @@ message QueryOrderData {
     OrderStatus order_status = 2; // 1: filled, 2: partial
     string side = 3; // buy, sell
     double amount = 4; // filled amount
+    double fee = 5;
 }
 
 message QueryOrderResponse {
