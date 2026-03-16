@@ -99,6 +99,8 @@ message MarketData {
     double min_amount = 1;
     double maker_fee = 2;
     double taker_fee = 3;
+    double price_precision = 4;
+    double amount_precision = 5;
 }
 
 message GetMarketResponse {
