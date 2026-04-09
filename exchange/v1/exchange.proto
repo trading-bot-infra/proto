@@ -10,6 +10,8 @@ service ExchangeService {
     rpc QueryOrder (QueryOrderRequest) returns (QueryOrderResponse);
     rpc CancelOrder (CancelOrderRequest) returns (CancelOrderResponse);
     rpc GetMarket (GetMarketRequest) returns (GetMarketResponse);
+    rpc SetLeverage (SetLeverageRequest) returns (SetLeverageResponse);
+    rpc SetMarginMode (SetMarginModeRequest) returns (SetMarginModeResponse);
 }
 
 // ─── Common ───────────────────────────────────────────────
@@ -41,6 +43,7 @@ message PlaceOrderRequest {
     double amount = 3;
     double price = 4;
     string pair = 5;
+    bool reduce = 6; // optional
 }
 
 message PlaceOrderData {
@@ -106,4 +109,32 @@ message MarketData {
 message GetMarketResponse {
     Response response = 1;
     MarketData payload = 2;
+}
+
+// ─── SetLeverage ──────────────────────────────────────────────
+message SetLeverageRequest {
+    string exchange = 1;
+    string pair = 2;
+    int32 leverage = 3;
+}
+
+message SetLeverageResponse {
+    Response response = 1;
+}
+
+// ─── SetMarginMode ──────────────────────────────────────────────
+enum MarginMode {
+    MARGIN_MODE_UNSPECIFIED = 0;
+    MARGIN_MODE_ISOLATED = 1;
+    MARGIN_MODE_CROSS = 2;
+}
+
+message SetMarginModeRequest {
+    string exchange = 1;
+    string pair = 2;
+    MarginMode mode = 3;
+}
+
+message SetMarginModeResponse {
+    Response response = 1;
 }
