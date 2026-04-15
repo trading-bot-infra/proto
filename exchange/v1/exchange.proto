@@ -104,7 +104,8 @@ message MarketData {
     double taker_fee = 3;
     double price_precision = 4;
     double amount_precision = 5;
-    double occupied = 6;
+    double last_price = 6;
+    double occupied = 7;
 }
 
 message GetMarketResponse {
