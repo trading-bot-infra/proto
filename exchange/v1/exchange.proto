@@ -105,7 +105,8 @@ message MarketData {
     double price_precision = 4;
     double amount_precision = 5;
     double last_price = 6;
-    double occupied = 7;
+    double min_notion = 7;
+    double occupied = 8;
 }
 
 message GetMarketResponse {
