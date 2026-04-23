@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package exchange.v1;
 
+import "google/protobuf/struct.proto";
+
 option go_package = "pb";
 
 service ExchangeService {
@@ -43,7 +45,7 @@ message PlaceOrderRequest {
     double amount = 3;
     double price = 4;
     string pair = 5;
-    bool reduce = 6; // optional
+    google.protobuf.Struct params = 6;
 }
 
 message PlaceOrderData {
